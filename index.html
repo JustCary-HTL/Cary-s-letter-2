@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocean of Love</title>
+  <style>
+    /* Base Styling */
+    body {
+      background: linear-gradient(to bottom, #031d44, #092e6e, #1b3f8b, #3c5fa5);
+      font-family: 'Georgia', serif;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* Navigation Bar */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: -200px; /* Hidden off-screen */
+      width: 200px;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      padding-top: 60px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .nav a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      padding: 15px 20px;
+      font-size: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.2s;
+    }
+    
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Hover trigger on desktop */
+    .nav-trigger {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 30px;
+      height: 100%;
+      z-index: 1100;
+    }
+    
+    .nav-trigger:hover + .nav,
+    .nav:hover {
+      left: 0;
+    }
+    
+    /* Poem Container */
+    .poem-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      width: 60%;
+      margin: 100px auto;
+      box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 2s ease-in-out;
+      position: relative;
+      z-index: 500;
+    }
+    
+    h1 {
+      font-size: 42px;
+      font-weight: bold;
+      color: #ffccff;
+      text-shadow: 2px 2px 10px rgba(255, 192, 203, 0.8);
+    }
+    
+    p {
+      font-size: 22px;
+      line-height: 1.8;
+      margin: 10px 0;
+      color: #ffe6ff;
+      text-shadow: 1px 1px 10px rgba(255, 182, 193, 0.8);
+    }
+    
+    /* Blank Image Style */
+    .blank-img {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 20px auto;
+      cursor: pointer;
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      height: 200px;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nav Trigger for Hover on Desktop -->
+  <div class="nav-trigger"></div>
+  
+  <!-- Navigation Bar -->
+  <nav class="nav" id="nav">
+    <a href="index.html">HOME</a>
+    <a href="index3.html">YOU</a>
+    <a href="index4.html">READY</a>
+    <a href="index2.html">Click This</a>
+  </nav>
+  
+  <!-- Main Content -->
+  <div class="poem-container" id="home">
+    <h1>Ocean of Love</h1>
+    <p>Like the waves that kiss the shore,</p>
+    <p>My love for you will rise once more.</p>
+    <p>The moonlight dances on the sea,</p>
+    <p>As your love does inside of me.</p>
+    <p>Each ripple whispers your sweet name,</p>
+    <p>A love so wild, yet never tamed.</p>
+    <p>Let’s sail beneath the endless sky,</p>
+    <p>Where love’s deep currents never die.</p>
+  </div>
+  
+  <!-- YOU Section -->
+  <div id="you" class="poem-container" style="margin-top: 50px;">
+    <h1>You</h1>
+    <p>This section is dedicated to you—the muse behind every heartbeat and wave.</p>
+    <!-- Blank image acting as a clickable link -->
+    <a href="index3.html">
+      <img src="Picture0.gif" alt="Blank placeholder" class="blank-img" />
+    </a>
+  </div>
+  
+  <!-- READY Section -->
+  <div id="ready" class="poem-container" style="margin-top: 50px;">
+    <h1>Ready</h1>
+    <p>Are you ready to dive deep into love’s endless ocean?</p>
+    <!-- Blank image acting as a clickable link -->
+    <a href="index4.html">
+      <img src="Picture1.gif" alt="Blank placeholder" class="blank-img" />
+    </a>
+  </div>
+  
+  <!-- JavaScript for Swipe Detection -->
+  <script>
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const nav = document.getElementById('nav');
+
+    function handleGesture() {
+      // Swipe from left to right to show nav
+      if (touchEndX - touchStartX > 50) {
+        nav.style.left = '0';
+      }
+      // Swipe from right to left to hide nav
+      if (touchStartX - touchEndX > 50) {
+        nav.style.left = '-200px';
+      }
+    }
+
+    document.addEventListener('touchstart', function(e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+
+    document.addEventListener('touchend', function(e) {
+      touchEndX = e.changedTouches[0].screenX;
+      handleGesture();
+    }, false);
+
+    // Optional: Hide the nav when clicking/tapping outside of it
+    document.addEventListener('click', function(e) {
+      if (!nav.contains(e.target) && e.target !== nav) {
+        nav.style.left = '-200px';
+      }
+    });
+  </script>
+</body>
+</html>
